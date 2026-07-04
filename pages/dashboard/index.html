@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="CMS dashboard MyBimbel untuk mengelola konten website." />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#7B112D" />
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+    <title>CMS Dashboard | MyBimbel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              maroon: {
+                DEFAULT: "#7B112D",
+                dark: "#5A0D21",
+                soft: "#F7E9EE",
+              },
+              gold: "#D4AF37",
+              ink: "#2C2C2C",
+              surface: "#FAFAFA",
+            },
+            fontFamily: {
+              sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+            },
+            boxShadow: {
+              soft: "0 18px 45px rgba(44, 44, 44, 0.12)",
+              glow: "0 22px 80px rgba(123, 17, 45, 0.24)",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="../../assets/css/styles.css" />
+  </head>
+  <body class="bg-surface font-sans text-ink antialiased">
+    <a
+      href="#dashboard-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-maroon focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Lewati ke konten dashboard
+    </a>
+
+    <div class="min-h-screen lg:flex">
+      <aside class="dashboard-sidebar lg:fixed lg:inset-y-0 lg:left-0 lg:w-72">
+        <div class="flex items-center justify-between gap-4 px-5 py-5 lg:block">
+          <a href="../../index.html" class="flex items-center gap-3" aria-label="Kembali ke landing MyBimbel">
+            <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold text-sm font-bold text-maroon-dark">
+              MB
+            </span>
+            <span>
+              <span class="block text-lg font-bold text-white">MyBimbel</span>
+              <span class="block text-xs font-semibold text-white/55">Content CMS</span>
+            </span>
+          </a>
+          <button
+            class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 text-white lg:hidden"
+            type="button"
+            data-dashboard-menu-toggle
+            aria-expanded="false"
+            aria-controls="dashboard-nav"
+            aria-label="Buka menu dashboard"
+          >
+            <span class="dashboard-menu-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <nav id="dashboard-nav" class="hidden px-3 pb-5 lg:block" data-dashboard-nav aria-label="Navigasi CMS">
+          <div class="grid gap-1">
+            <button class="dashboard-nav-item is-active" type="button" data-module="Dashboard">Dashboard</button>
+            <button class="dashboard-nav-item" type="button" data-module="Banner">Banner</button>
+            <button class="dashboard-nav-item" type="button" data-module="Program">Program</button>
+            <button class="dashboard-nav-item" type="button" data-module="Mentor">Mentor</button>
+            <button class="dashboard-nav-item" type="button" data-module="Testimoni">Testimoni</button>
+            <button class="dashboard-nav-item" type="button" data-module="Prestasi">Prestasi</button>
+            <button class="dashboard-nav-item" type="button" data-module="Artikel">Artikel</button>
+            <button class="dashboard-nav-item" type="button" data-module="Galeri">Galeri</button>
+            <button class="dashboard-nav-item" type="button" data-module="FAQ">FAQ</button>
+            <button class="dashboard-nav-item" type="button" data-module="Settings">Settings</button>
+            <button class="dashboard-nav-item" type="button" data-module="Users">Users</button>
+          </div>
+        </nav>
+      </aside>
+
+      <div class="min-w-0 flex-1 lg:pl-72">
+        <header class="sticky top-0 z-30 border-b border-maroon/10 bg-white/92 px-3 py-4 backdrop-blur sm:px-4">
+          <div class="mx-auto flex max-w-7xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase text-gold">Admin Workspace</p>
+              <h1 class="mt-1 text-2xl font-bold text-maroon md:text-3xl" data-dashboard-title>
+                Dashboard
+              </h1>
+            </div>
+            <div class="flex w-full flex-col gap-3 sm:flex-row md:w-auto">
+              <label class="dashboard-search">
+                <span class="sr-only">Cari konten</span>
+                <input type="search" placeholder="Cari konten CMS" data-dashboard-search />
+              </label>
+              <button class="dashboard-primary-button" type="button" data-new-content>Tambah Konten</button>
+            </div>
+          </div>
+        </header>
+
+        <main id="dashboard-content" class="mx-auto max-w-7xl px-3 py-5 sm:px-4 md:py-8">
+          <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Ringkasan CMS">
+            <article class="dashboard-stat-card">
+              <span>Total Konten</span>
+              <strong data-stat-total>24</strong>
+              <p>Semua modul aktif</p>
+            </article>
+            <article class="dashboard-stat-card">
+              <span>Published</span>
+              <strong data-stat-published>18</strong>
+              <p>Siap tampil di landing</p>
+            </article>
+            <article class="dashboard-stat-card">
+              <span>Draft</span>
+              <strong data-stat-draft>6</strong>
+              <p>Perlu review admin</p>
+            </article>
+            <article class="dashboard-stat-card">
+              <span>Media</span>
+              <strong>42</strong>
+              <p>Gambar tersimpan lokal UI</p>
+            </article>
+          </section>
+
+          <section class="mt-6 grid gap-6 xl:grid-cols-[1fr_24rem]">
+            <div class="dashboard-panel min-w-0">
+              <div class="flex flex-col gap-4 border-b border-maroon/10 p-5 md:flex-row md:items-center md:justify-between">
+                <div>
+                  <h2 class="text-lg font-bold text-maroon">Konten CMS</h2>
+                  <p class="mt-1 text-sm text-ink/58" data-table-caption>
+                    Mengelola semua konten landing page.
+                  </p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button class="dashboard-ghost-button" type="button" data-prev-page disabled>Prev</button>
+                  <span class="rounded-xl bg-maroon-soft px-3 py-2 text-sm font-bold text-maroon" data-page-label>
+                    1 / 1
+                  </span>
+                  <button class="dashboard-ghost-button" type="button" data-next-page disabled>Next</button>
+                </div>
+              </div>
+
+              <div class="dashboard-table-wrap overflow-x-auto" tabindex="0" aria-label="Tabel konten CMS dapat digeser horizontal">
+                <table class="dashboard-table">
+                  <thead>
+                    <tr>
+                      <th>Judul</th>
+                      <th>Modul</th>
+                      <th>Status</th>
+                      <th>Update</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody data-dashboard-table></tbody>
+                </table>
+              </div>
+            </div>
+
+            <aside class="dashboard-panel">
+              <div class="border-b border-maroon/10 p-5">
+                <h2 class="text-lg font-bold text-maroon">Editor Konten</h2>
+                <p class="mt-1 text-sm text-ink/58">Form simulasi CRUD untuk konten CMS.</p>
+              </div>
+              <form class="grid gap-4 p-4 sm:p-5" data-cms-form>
+                <input type="hidden" name="id" data-cms-id />
+                <label class="form-field">
+                  <span>Modul</span>
+                  <select name="module" required data-cms-module>
+                    <option>Banner</option>
+                    <option>Program</option>
+                    <option>Mentor</option>
+                    <option>Testimoni</option>
+                    <option>Prestasi</option>
+                    <option>Artikel</option>
+                    <option>Galeri</option>
+                    <option>FAQ</option>
+                    <option>Settings</option>
+                    <option>Users</option>
+                  </select>
+                </label>
+                <label class="form-field">
+                  <span>Judul</span>
+                  <input type="text" name="title" required placeholder="Judul konten" data-cms-title-input />
+                </label>
+                <label class="form-field">
+                  <span>Status</span>
+                  <select name="status" required data-cms-status>
+                    <option>Published</option>
+                    <option>Draft</option>
+                    <option>Review</option>
+                  </select>
+                </label>
+                <label class="form-field">
+                  <span>Deskripsi</span>
+                  <textarea name="description" rows="4" placeholder="Ringkasan konten" data-cms-description></textarea>
+                </label>
+                <label class="dashboard-upload" for="cms-image">
+                  <span>Upload Gambar</span>
+                  <input id="cms-image" type="file" accept="image/*" data-image-upload />
+                  <small>Preview lokal, belum tersimpan ke backend.</small>
+                </label>
+                <div class="dashboard-image-preview" data-image-preview>Preview gambar</div>
+                <p class="text-sm text-ink/58" data-cms-status-text role="status" aria-live="polite"></p>
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <button class="dashboard-primary-button" type="submit">Simpan</button>
+                  <button class="dashboard-ghost-button" type="button" data-reset-form>Reset</button>
+                </div>
+              </form>
+            </aside>
+          </section>
+
+          <section class="mt-6 grid gap-6 lg:grid-cols-[1fr_1fr]">
+            <article class="dashboard-panel p-5">
+              <h2 class="text-lg font-bold text-maroon">Aktivitas Terbaru</h2>
+              <div class="mt-5 grid gap-3" data-activity-list>
+                <p class="dashboard-activity">Banner hero diperbarui oleh Admin.</p>
+                <p class="dashboard-activity">Artikel strategi UTBK masuk status Review.</p>
+                <p class="dashboard-activity">Galeri admission clinic menunggu gambar final.</p>
+              </div>
+            </article>
+            <article class="dashboard-panel p-5">
+              <h2 class="text-lg font-bold text-maroon">Kebutuhan Konten</h2>
+              <div class="mt-5 grid gap-3">
+                <label class="dashboard-check">
+                  <input type="checkbox" checked />
+                  <span>Hero dan CTA landing sudah tersedia.</span>
+                </label>
+                <label class="dashboard-check">
+                  <input type="checkbox" />
+                  <span>Data mentor final perlu dilengkapi.</span>
+                </label>
+                <label class="dashboard-check">
+                  <input type="checkbox" />
+                  <span>Foto galeri resmi belum diunggah.</span>
+                </label>
+              </div>
+            </article>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="../../assets/js/main.js" defer></script>
+  </body>
+</html>
