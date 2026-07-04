@@ -44,3 +44,19 @@ bimbingan belajar persiapan PTN favorit dan kuliah luar negeri.
 
 Jangan menghasilkan kode sebelum dokumen disetujui. Seluruh implementasi
 harus mengikuti Source of Truth.
+
+## Admin Access (Demo)
+
+Untuk kebutuhan demo dan verifikasi, terdapat portal admin frontend statis:
+
+- Halaman login: `pages/dashboard/login.html`
+- Halaman dashboard: `pages/dashboard/index.html`
+- Halaman profil admin (placeholder): `pages/dashboard/profile.html`
+
+Kredensial demo (frontend-only):
+
+- Username: `admin`
+- Password: `Admin2026`
+
+Catatan keamanan: Ini hanya proteksi berbasis `localStorage` untuk demo. Untuk
+produksi, integrasikan backend authentication dan HTTPS.

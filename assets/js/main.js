@@ -14,6 +14,7 @@ const MyBimbel = {
     this.bindFaq();
     this.bindLeadForm();
     this.bindActiveNav();
+    this.bindAdminAuth();
     this.bindDashboard();
   },
 
@@ -124,7 +125,62 @@ const MyBimbel = {
     sections.forEach((section) => observer.observe(section));
   },
 
+  isAdminAuthenticated() {
+    return localStorage.getItem("mybimbel_admin_auth") === "true";
+  },
+
+  bindAdminAuth() {
+    const loginForm = document.querySelector("[data-admin-login-form]");
+    const statusText = document.querySelector("[data-admin-login-status]");
+    const logoutButton = document.querySelector("[data-admin-logout]");
+    const authKey = "mybimbel_admin_auth";
+    const validUsername = "admin";
+    const validPassword = "Admin2026";
+
+    if (loginForm) {
+      if (this.isAdminAuthenticated()) {
+        window.location.href = "index.html";
+        return;
+      }
+
+      loginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(loginForm);
+        const username = String(formData.get("username") || "").trim();
+        const password = String(formData.get("password") || "").trim();
+
+        if (!username || !password) {
+          if (statusText) statusText.textContent = "Mohon masukkan username dan password admin.";
+          return;
+        }
+
+        if (username === validUsername && password === validPassword) {
+          localStorage.setItem(authKey, "true");
+          window.location.href = "index.html";
+          return;
+        }
+
+        if (statusText) statusText.textContent = "Username atau password tidak valid.";
+      });
+    }
+
+    if (logoutButton) {
+      logoutButton.addEventListener("click", () => {
+        localStorage.removeItem(authKey);
+        window.location.href = "login.html";
+      });
+    }
+  },
+
   bindDashboard() {
+    const authKey = "mybimbel_admin_auth";
+    const isDashboard = window.location.pathname.endsWith("pages/dashboard/index.html") || window.location.pathname.endsWith("/dashboard/index.html");
+
+    if (isDashboard && localStorage.getItem(authKey) !== "true") {
+      window.location.href = "login.html";
+      return;
+    }
+
     const table = document.querySelector("[data-dashboard-table]");
     const form = document.querySelector("[data-cms-form]");
 

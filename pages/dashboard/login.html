@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Login admin MyBimbel untuk mengakses CMS dashboard." />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#7B112D" />
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+    <title>Admin Login | MyBimbel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              maroon: {
+                DEFAULT: "#7B112D",
+                dark: "#5A0D21",
+                soft: "#F7E9EE",
+              },
+              gold: "#D4AF37",
+              ink: "#2C2C2C",
+              surface: "#FAFAFA",
+            },
+            fontFamily: {
+              sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+            },
+            boxShadow: {
+              soft: "0 18px 45px rgba(44, 44, 44, 0.12)",
+              glow: "0 22px 80px rgba(123, 17, 45, 0.24)",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="../../assets/css/styles.css" />
+  </head>
+  <body class="bg-surface font-sans text-ink antialiased">
+    <a
+      href="#admin-login-form"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-maroon focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Lewati ke form login admin
+    </a>
+
+    <main class="min-h-screen grid place-items-center px-4 py-10">
+      <section class="w-full max-w-xl rounded-[2rem] border border-maroon/10 bg-white shadow-soft p-8">
+        <div class="mb-8 text-center">
+          <p class="text-xs font-bold uppercase text-gold">Admin MyBimbel</p>
+          <h1 class="mt-3 text-3xl font-bold text-maroon">Masuk ke CMS Dashboard</h1>
+          <p class="mt-3 text-sm text-ink/60">
+            Kelola konten landing page dan dashboard CMS.
+          </p>
+        </div>
+
+        <form id="admin-login-form" class="grid gap-4" data-admin-login-form>
+          <label class="form-field">
+            <span>Username</span>
+            <input type="text" name="username" required placeholder="admin" autocomplete="username" />
+          </label>
+          <label class="form-field">
+            <span>Password</span>
+            <input type="password" name="password" required placeholder="••••••••" autocomplete="current-password" />
+          </label>
+          <button class="dashboard-primary-button" type="submit">Masuk Admin</button>
+        </form>
+
+        <p class="mt-4 text-sm text-ink/60" role="status" aria-live="polite" data-admin-login-status></p>
+
+        <div class="mt-6 rounded-2xl bg-maroon-soft p-4 text-sm text-ink/80">
+          <p class="font-bold text-maroon">Petunjuk</p>
+          <p class="mt-2">Gunakan kredensial admin untuk mengakses dashboard.</p>
+          <p class="mt-2">Contoh: <strong>admin</strong> / <strong>Admin2026</strong></p>
+        </div>
+
+        <p class="mt-6 text-xs text-ink/50">
+          Halaman ini merupakan portal admin statis untuk demo CMS frontend saja.
+        </p>
+      </section>
+    </main>
+
+    <script src="../../assets/js/main.js" defer></script>
+  </body>
+</html>
